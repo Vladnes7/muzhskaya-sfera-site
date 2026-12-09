@@ -353,7 +353,12 @@ track.addEventListener('keydown', event => {
 $('team-prev').addEventListener('click', () => moveTeam(teamIndex - 1));
 $('team-next').addEventListener('click', () => moveTeam(teamIndex + 1));
 
-const allReviews = branches.flatMap(b => b.reviews.map(review => ({ ...review, branch: b })));
+// Первые пять — самые содержательные отзывы (с конкретикой про стрижку, мастера, цену, атмосферу); остальные идут следом в прежнем порядке.
+const featuredReviews = ['Оятилло', 'Александр Тихомиров', 'Юлия А.', 'Павел Нисковских', 'Валентина Данилевич'];
+const allReviews = branches.flatMap(b => b.reviews.map(review => ({ ...review, branch: b })))
+  .map((review, index) => ({ review, index, rank: featuredReviews.indexOf(review.name) }))
+  .sort((a, b) => (a.rank < 0 ? 99 : a.rank) - (b.rank < 0 ? 99 : b.rank) || a.index - b.index)
+  .map(item => item.review);
 const reviewTrack = $('review-track');
 function renderReviews() {
   reviewTrack.innerHTML = allReviews.map(review => `<li class="review-card">
