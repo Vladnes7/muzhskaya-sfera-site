@@ -1,0 +1,328 @@
+'use strict';
+
+const { branches, masters } = siteData;
+const branchByKey = new Map(branches.map(branch => [branch.key, branch]));
+const $ = id => document.getElementById(id);
+const escape = text => String(text).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const phone = value => 'tel:' + value.replace(/[^+\d]/g, '');
+const pad = value => String(value).padStart(2, '0');
+const time = value => pad(value) + ':00';
+const hours = branch => branch.hours.map(time).join('–');
+const photo = file => 'assets/photos/' + file;
+const entrance = branch => branch.key === 'b' ? 'assets/' + branch.entrance : photo(branch.entrance);
+const external = 'target="_blank" rel="noopener"';
+const branchOptions = branches.map(branch => [branch.key, branch.name]);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const moscowClock = new Intl.DateTimeFormat('ru-RU', {
+  timeZone: 'Europe/Moscow', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+});
+
+function statusFor(branch, now = new Date()) {
+  const hour = Number(moscowClock.formatToParts(now).find(part => part.type === 'hour').value);
+  const [opens, closes] = branch.hours;
+  if (hour >= opens && hour < closes) return [true, 'Открыто до ' + time(closes)];
+  const day = hour < opens ? 'сегодня' : 'завтра';
+  return [false, 'Закрыто · откроется ' + day + ' в ' + time(opens)];
+}
+
+function statusMarkup(branch) {
+  const [open, text] = statusFor(branch);
+  return `<span class="status" data-hours="${branch.key}" data-open="${open}">${text}</span>`;
+}
+
+function refreshStatuses() {
+  document.querySelectorAll('[data-hours]').forEach(element => {
+    const [open, text] = statusFor(branchByKey.get(element.dataset.hours));
+    element.dataset.open = String(open);
+    element.textContent = text;
+  });
+}
+
+function link(url, label, style = 'ghost', newTab = false) {
+  return `<a href="${escape(url)}" ${newTab ? external : ''} class="button button-${style}">${escape(label)}</a>`;
+}
+
+function segmentGroup(element, options, selected, onSelect) {
+  const focused = element.contains(document.activeElement);
+  element.setAttribute('role', 'group');
+  element.innerHTML = options.map(([key, label]) => `<button type="button" class="pill" data-key="${escape(key)}" aria-pressed="${key === selected}">${escape(label)}</button>`).join('');
+  element.onclick = event => {
+    const button = event.target.closest('button[data-key]');
+    if (button && button.dataset.key !== selected) onSelect(button.dataset.key);
+  };
+  element.onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const buttons = Array.from(element.querySelectorAll('button'));
+    const index = buttons.indexOf(event.target);
+    if (index < 0) return;
+    event.preventDefault();
+    let next = { Home: 0, End: buttons.length - 1 }[event.key];
+    if (next === undefined) next = (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+    buttons[next].focus();
+    buttons[next].click();
+  };
+  if (focused) element.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+
+function renderLocations() {
+  $('location-grid').innerHTML = branches.map(b => `
+    <article class="location-card">
+      <a class="location-photo" href="#filial-${b.key}" aria-label="Как найти филиал «${b.name}»">
+        <img src="${photo(b.interior)}" alt="Интерьер филиала «${b.name}»" width="1000" height="650" loading="lazy">
+        <span>${b.city}</span>
+      </a>
+      <div class="location-body">
+        <div><h3 class="display">${b.name}</h3><p>${b.address}</p></div>
+        ${statusMarkup(b)}
+        <div class="actions">${link('#filial-' + b.key, 'Подробнее')}${link(b.booking, 'Записаться', 'primary', true)}</div>
+      </div>
+    </article>`).join('');
+  $('contact-grid').innerHTML = branches.map(b => `
+    <article class="contact-card" id="filial-${b.key}" tabindex="-1">
+      <img class="entrance" src="${entrance(b)}" alt="Вход в барбершоп «Мужская Сфера», ${b.name}" loading="lazy" width="900" height="700">
+      <div class="contact-body">
+        ${statusMarkup(b)}
+        <h3 class="display">${b.name}</h3><p class="contact-address">${b.city}, ${b.address}</p>
+        <p>${b.guide}<br><span class="muted">${b.stop}</span></p>
+        <dl><div><dt>График</dt><dd>Ежедневно, ${hours(b)}</dd></div><div><dt>Телефон</dt><dd>${b.phones.map(number => `<a href="${phone(number)}">${number}</a>`).join('')}</dd></div></dl>
+        <ul class="feature-list">${b.features.map(feature => `<li>${feature}</li>`).join('')}</ul>
+        <div class="actions">${link(b.route,'Маршрут','ghost',true)}${link(b.booking,'Записаться','primary',true)}</div>
+      </div>
+    </article>`).join('');
+  $('help-grid').innerHTML = branches.map(b => `
+    <article class="help-card"><div><h4>${b.name}</h4><a href="${phone(b.phones[0])}">${b.phones[0]}</a></div>
+      <div class="help-actions">${link(phone(b.phones[0]),'Позвонить')}${link(b.booking,'Запись','primary',true)}</div>
+    </article>`).join('');
+  $('footer-branches').innerHTML = branches.map(b => `
+    <article class="footer-card"><div class="footer-card-head"><h3>${b.name}</h3>${statusMarkup(b)}</div>
+      <a href="${phone(b.phones[0])}">${b.phones[0]}</a>
+      <a href="${b.route}" ${external}>${b.address}</a>
+      <a href="${b.booking}" ${external}>Запись в филиал</a>
+    </article>`).join('');
+  $('drawer-locations').innerHTML = branches.map(b => `
+    <article class="drawer-card"><div class="drawer-card-main"><img src="${photo(b.interior)}" alt="" width="90" height="82" loading="lazy">
+      <div><h4>${b.name}</h4><p>${b.address}</p>${statusMarkup(b)}</div></div>
+      <div class="drawer-actions"><a href="${b.booking}" ${external}>Запись</a><a href="${phone(b.phones[0])}">Звонок</a><a href="${b.route}" ${external}>Маршрут</a></div>
+    </article>`).join('');
+}
+
+let priceBranch = 'b';
+let priceCategory = '';
+function renderPrices() {
+  const b = branchByKey.get(priceBranch);
+  const categories = [...new Set(b.services.map(service => service.category))];
+  if (!categories.includes(priceCategory)) priceCategory = categories[0];
+  segmentGroup($('price-branches'), branchOptions, priceBranch, key => {
+    priceBranch = key;
+    renderPrices();
+  });
+  segmentGroup($('price-categories'), categories.map(item => [item, item]), priceCategory, key => {
+    priceCategory = key;
+    renderPrices();
+  });
+  $('price-content').innerHTML = b.services.filter(service => service.category === priceCategory)
+    .map(service => `<article class="price-row"><img src="assets/services/${escape(service.image)}" alt="" width="144" height="116" loading="lazy">
+      <div class="price-name"><h3>${escape(service.name)}</h3>${service.description ? `<p>${escape(service.description)}</p>` : ''}<span>${escape(service.duration)}</span></div>
+      <strong class="silver ${service.price.length > 10 ? 'small-price' : ''}">${escape(service.price)}</strong>
+    </article>`).join('');
+  $('price-book').innerHTML = link(b.booking, 'Записаться онлайн · ' + b.name, 'primary', true);
+}
+
+let galleryBranch = 'b';
+let galleryCategory = 'works';
+let photos = [];
+let lightboxIndex = 0;
+const lightbox = $('lightbox');
+function renderGallery() {
+  const b = branchByKey.get(galleryBranch);
+  photos = b[galleryCategory];
+  segmentGroup($('gallery-branches'), branchOptions, galleryBranch, key => {
+    galleryBranch = key;
+    renderGallery();
+  });
+  segmentGroup($('gallery-categories'), [['works','Стрижки'],['rooms','Интерьер']], galleryCategory, key => {
+    galleryCategory = key;
+    renderGallery();
+  });
+  $('gallery-grid').dataset.mode = galleryCategory;
+  $('gallery-grid').innerHTML = photos.map((image,index) => `<button class="gallery-shot" type="button" data-photo="${index}" aria-label="Открыть фото ${index + 1}. ${escape(image.alt)}">
+    <img src="${photo(image.thumb || image.file)}" alt="${escape(image.alt)}" width="600" height="500" loading="lazy">
+    <span class="shot-expand" aria-hidden="true">+</span>
+  </button>`).join('');
+  $('gallery-link').innerHTML = link(b.maps + 'gallery/', 'Все фото на Яндекс Картах', 'ghost', true);
+}
+
+function showPhoto(index) {
+  lightboxIndex = (index + photos.length) % photos.length;
+  const image = photos[lightboxIndex];
+  $('lightbox-img').src = photo(image.file);
+  $('lightbox-img').alt = image.alt;
+  $('lightbox-caption').textContent = image.alt;
+  $('lightbox-position').textContent = `${lightboxIndex + 1} / ${photos.length}`;
+  $('lightbox-prev').disabled = $('lightbox-next').disabled = photos.length < 2;
+}
+
+let teamBranch = 'all';
+let teamIndex = 0;
+const track = $('team-track');
+function renderTeam() {
+  const selected = teamBranch === 'all' ? masters : masters.filter(master => master.branch === teamBranch);
+  segmentGroup($('team-branches'), [['all','Все мастера'], ...branchOptions], teamBranch, key => {
+    teamBranch = key;
+    renderTeam();
+  });
+  track.innerHTML = selected.map((master, index) => {
+    const b = branchByKey.get(master.branch);
+    const media = master.image
+      ? `<div class="master-media"><img class="portrait${master.branch === 'b' ? ' portrait-large' : ''}" src="${master.branch === 'b' ? 'assets/' : photo('')}${escape(master.image)}" alt="${escape('Барбер ' + master.name)}" width="120" height="120" loading="lazy"></div>`
+      : `<div class="no-portrait" aria-hidden="true"><span>МС</span></div>`;
+    return `<article class="master-card${index === 0 ? ' current' : ''}">${media}
+      <div class="master-info"><span class="eyebrow">Барбер · ${b.name}</span><h3 class="display">${escape(master.name)}</h3>
+      ${master.rating ? `<p class="master-rating">${escape(master.rating)}</p>` : ''}<p>${escape(master.description)}</p>
+      ${link(master.link || b.booking, master.direct ? 'Записаться к мастеру' : 'Выбрать мастера в записи', 'ghost', true)}</div>
+    </article>`;
+  }).join('');
+  teamIndex = 0;
+  track.scrollLeft = 0;
+  updateTeam(0);
+}
+
+function updateTeam(index) {
+  teamIndex = index;
+  const cards = Array.from(track.children);
+  cards.forEach((card, i) => card.classList.toggle('current', i === index));
+  $('team-position').textContent = `${index + 1} / ${cards.length}`;
+  $('team-prev').disabled = index === 0;
+  $('team-next').disabled = index >= cards.length - 1;
+}
+
+function moveTeam(index) {
+  const card = track.children[index];
+  if (!card) return;
+  const offset = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left
+    - (track.clientWidth - card.offsetWidth) / 2;
+  track.scrollTo({ left: offset, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+  updateTeam(index);
+}
+
+function trackScroll() {
+  const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+  let smallest = Infinity;
+  let closest = 0;
+  Array.from(track.children).forEach((card, i) => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - center);
+    if (distance < smallest) {
+      smallest = distance;
+      closest = i;
+    }
+  });
+  if (closest !== teamIndex) updateTeam(closest);
+}
+
+let reviewBranch = 'b';
+function renderReviews() {
+  const b = branchByKey.get(reviewBranch);
+  segmentGroup($('review-branches'), branchOptions, reviewBranch, key => {
+    reviewBranch = key;
+    renderReviews();
+  });
+  $('review-grid').innerHTML = b.reviews.map(review => `<article class="review">
+    <div class="review-stars" aria-label="5 из 5">★★★★★</div>
+    <p>${escape(review.summary)}</p>
+    <div><strong>${escape(review.name)}</strong><a href="${escape(review.source)}" ${external}>${escape(review.date)} · Оригинал на Яндекс Картах</a></div>
+  </article>`).join('');
+  $('review-link').innerHTML = link(b.maps + 'reviews/', 'Отзывы на Яндекс Картах · ' + b.name, 'ghost', true);
+}
+
+const totalReviews = branches.reduce((sum, b) => sum + b.reviewCount, 0);
+const rated = branches.filter(b => b.rating !== null);
+const totalRatings = rated.reduce((sum, b) => sum + b.ratingCount, 0);
+const average = rated.reduce((sum, b) => sum + b.rating * b.ratingCount, 0) / totalRatings;
+document.querySelectorAll('[data-total-reviews]').forEach(element => {
+  element.textContent = totalReviews.toLocaleString('ru-RU');
+});
+const ratingText = average.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+$('public-rating').textContent = ratingText;
+$('hero-score').textContent = ratingText;
+$('rating-note').textContent = `${totalRatings.toLocaleString('ru-RU')} оценка по трём филиалам с рейтингом`;
+
+function openChooser(action) {
+  $('chooser-title').textContent = { book:'Где записаться?', call:'Куда позвонить?', reviews:'Отзывы по филиалам' }[action];
+  $('chooser-list').innerHTML = branches.map(b => {
+    const actionLink = {
+      book: link(b.booking, 'Записаться','primary',true),
+      call: link(phone(b.phones[0]), b.phones[0], 'primary'),
+      reviews: link(b.maps + 'reviews/', b.reviewCount + ' отзывов', 'primary', true),
+    }[action];
+    return `<article class="choice"><div><h3>${b.name}</h3><p>${b.address}</p>${statusMarkup(b)}</div>${actionLink}</article>`;
+  }).join('');
+  $('chooser').showModal();
+}
+
+renderLocations();
+renderPrices();
+renderGallery();
+renderTeam();
+renderReviews();
+setInterval(refreshStatuses, 15000);
+const header = document.querySelector('.topbar');
+const refreshHeader = () => header.classList.toggle('is-solid', scrollY > 24);
+refreshHeader();
+addEventListener('scroll', refreshHeader, { passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStatuses(); });
+
+document.querySelector('.menu-trigger').addEventListener('click', () => $('menu').showModal());
+document.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => openChooser(button.dataset.choice)));
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+});
+
+$('gallery-grid').addEventListener('click', event => {
+  const button = event.target.closest('[data-photo]');
+  if (!button) return;
+  showPhoto(Number(button.dataset.photo));
+  lightbox.showModal();
+});
+$('lightbox-prev').addEventListener('click', () => showPhoto(lightboxIndex - 1));
+$('lightbox-next').addEventListener('click', () => showPhoto(lightboxIndex + 1));
+lightbox.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  showPhoto(lightboxIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+let swipeStart = null;
+lightbox.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' && event.target === $('lightbox-img')) swipeStart = event.clientX;
+});
+lightbox.addEventListener('pointerup', event => {
+  if (swipeStart === null) return;
+  const delta = event.clientX - swipeStart;
+  if (Math.abs(delta) > 40) showPhoto(lightboxIndex + (delta < 0 ? 1 : -1));
+  swipeStart = null;
+});
+lightbox.addEventListener('pointercancel', () => { swipeStart = null; });
+
+track.addEventListener('scroll', trackScroll, { passive: true });
+$('team-prev').addEventListener('click', () => moveTeam(teamIndex - 1));
+$('team-next').addEventListener('click', () => moveTeam(teamIndex + 1));
+track.addEventListener('keydown', event => {
+  if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  moveTeam(teamIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+new ResizeObserver(() => moveTeam(teamIndex)).observe(track);
+
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const observer = new IntersectionObserver(records => records.forEach(record => {
+    if (!record.isIntersecting) return;
+    record.target.classList.add('in-view');
+    observer.unobserve(record.target);
+  }), { threshold: .35 });
+  document.querySelectorAll('.sweep').forEach(node => observer.observe(node));
+}
