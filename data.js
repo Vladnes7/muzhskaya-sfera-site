@@ -207,31 +207,36 @@ const siteData = {
           "name": "Александр Тихомиров",
           "date": "09.06.2026",
           "summary": "Зашёл перед электричкой и успел на стрижку. Отмечает скорость, цену и спокойную обстановку.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=QtlcSHbjrufVnTuV_0jYIF5saaWSpL"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=QtlcSHbjrufVnTuV_0jYIF5saaWSpL",
+          "text": "Отличная парикмахерская. Был проездом в Барыбино, до отправления электрички оставалось чуть больше 30 минут. Зашёл на всякий случай, спросил, и меня отлично подстригли по очень привлекательной цене. Ни очереди, ни спешки, ни суеты. Приятная атмосфера, отзывчивый вежливый персонал. И повторюсь, очень привлекательные цены. Спасибо. 5 🌟 Рекомендую"
         },
         {
           "name": "Анастасия Панюшкина",
           "date": "21.06.2026",
           "summary": "Отмечает работу Абдуллы и отношение команды к клиентам.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=qpk-b70t95o_OYkZRsK4ppLV6wMIo2"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=qpk-b70t95o_OYkZRsK4ppLV6wMIo2",
+          "text": "Добро времени суток уважаемые, хотел бы сказать огромное спасибо всем парикмахерам за проделанный труд и открытия. Отдельно хотел бы отметить парикмахера по имени Абдулла это не просто мастер своего дела, а мастер с большой буквы. Как вы уже поняли пока читали мой отзыв я полностью рекомендую данную парикмахерскую. Моя оценка 10/10"
         },
         {
           "name": "Виктор Сергеевич",
           "date": "27.06.2026",
           "summary": "Понравилось, что мастер быстро понял задачу, а результат оправдал цену.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=2HYkPWS8c2qg-uXbuAE3YkkQGATiaA23-"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=2HYkPWS8c2qg-uXbuAE3YkkQGATiaA23-",
+          "text": "Новое место в этой районе, цены демократичные. Ребята общительные и всегда поймут что требуется от мастера. Можно смело сказать что цена явно ниже качества услуг которое оказывают. Советую для посещения данное место."
         },
         {
           "name": "Елена",
           "date": "11.07.2026",
           "summary": "Мужа и двух маленьких детей подстригли быстро и аккуратно. Семья планирует вернуться.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=WkbVnFk7-8l8VRdVmjtIR8eG-DrlHdVKk"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=WkbVnFk7-8l8VRdVmjtIR8eG-DrlHdVKk",
+          "text": "Отличная парикмахерская. Подстригался муж и двое детей по три года, все прошло быстро и аккуратно. Все понравилось, придём еще"
         },
         {
           "name": "Любовь",
           "date": "16.06.2026",
           "summary": "Все мужчины в семье ходили к Абдулле в Домодедове, а теперь приезжают к нему в Барыбино.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=ue3v_lDJg8XE9BJpmqaojS432Vx6g-0"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/reviews/?reviews%5BreviewId%5D=ue3v_lDJg8XE9BJpmqaojS432Vx6g-0",
+          "text": "Все мужчины из нашей семьи стриглись у Абдуллы в Домодедово, теперь ездим к нему сюда, мастер с золотыми руками"
         }
       ],
       "works": [
@@ -463,31 +468,36 @@ const siteData = {
           "name": "Юлия А.",
           "date": "04.10.2026",
           "summary": "Автор ходит с сыном и ценит, что Руслан учитывает пожелания, предлагает варианты и находит подход к ребёнку.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=KvxkE4AI4MNc3eQ3Cz_6dUPRcq7d0d"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=KvxkE4AI4MNc3eQ3Cz_6dUPRcq7d0d",
+          "text": "Хотим выразить огромную благодарность Руслану! Каждый раз, когда мы приходим с сыном в салон, чувствуем себя особенными гостями. Руслан – настоящий мастер своего дела, который всегда учитывает все пожелания и предлагает лучшие решения. Особенно ценим его профессионализм и внимание к деталям. Он всегда находит подход к каждому клиенту. Кроме того, атмосфера в салоне всегда дружелюбная и комфортная. Очень рекомендую Руслана всем, кто ищет качественного и внимательного парикмахера! Спасибо за вашу работу и заботу!"
         },
         {
           "name": "Кирилл Артамонов",
           "date": "10.11.2026",
           "summary": "После переезда клиент записался в день обращения. Отметил внимание Достона к деталям, скорость работы и цену.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=ZfFyM7qu5HlpZRB13N08QLh_5xwKweL"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=ZfFyM7qu5HlpZRB13N08QLh_5xwKweL",
+          "text": "Искал барбершоп или парикмахерскую рядом с домом после переезда, решил записаться к мастеру в этот же день, в принципе приятная атмосфера, много людей приходят на стрижку что уже показатель, записывался к мастеру Достон, отличный мастер, делает все до мелочей, с юмором, быстро, стильно, качественно и на совесть, думаю буду ходить постоянно, так как вокруг баребершопы с ценами 1500+, а тут цена и качество подарочная!"
         },
         {
           "name": "Ali Ali",
           "date": "28.11.2026",
           "summary": "Клиент похвалил аккуратную стрижку, внимание барбера Абдуллоха к пожеланиям и атмосферу салона.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=7xG9X-Q1rae6iQpg0OZ1KdMBbychogO6"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=7xG9X-Q1rae6iQpg0OZ1KdMBbychogO6",
+          "text": "Хочу выразить огромную благодарность барберу Абдуллоху! 🔥 Настоящий профессионал своего дела! Стрижёт очень качественно, аккуратно и со вкусом. Всегда учитывает пожелания клиента, работает на высшем уровне. Атмосфера приятная, обслуживание отличное. Видно, что человек любит свою работу и подходит к ней с душой. Однозначно рекомендую всем! Абдуллох — мастер своего дела! 💈🔥"
         },
         {
           "name": "Veronica M",
           "date": "26.04.2025",
           "summary": "Сын автора периодически заказывает выбритый рисунок. Семья отмечает дружелюбную обстановку и выполнение пожеланий.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=0expxsd-XSd3gIRrGuG7eqLjtdgAx5ZZ"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=0expxsd-XSd3gIRrGuG7eqLjtdgAx5ZZ",
+          "text": "Сыну нравится ходить, периодически делает ещё и рисунки. Атмосфера дружелюбная, место приятное. Нравится и подход, и обслуживание. Если быстро нужно привести в порядок себя, то приезжаем сюда. Ни разу не подводили. Всегда четко и по запросу. Цены не задирают, оставляем чаевые. Потому что сколько стригли ребенка в раскрученных салонах, выходило по стоимости в разы больше. Кудрат-отличный мастер, с детьми хороший контакт. Был ещё один парень, но, к сожалению, не запомнила, как зовут."
         },
         {
           "name": "Валентина О.",
           "date": "15.03.2025",
           "summary": "Семья второй год водит ребёнка к Кудрату. Отмечает, что ребёнок спокойно сидит в кресле, а результат получается аккуратным.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=D2MV7vE-bp0lXobLoSy7iQvBOqGpwhs-"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/reviews/?reviews%5BreviewId%5D=D2MV7vE-bp0lXobLoSy7iQvBOqGpwhs-",
+          "text": "Стрижем ребенка только у Кудрата уже второй год! Мастер с золотыми руками! Всегда дружелюбен, позитивен! Ребенок с ним с удовольствием в три года сидит на стрижке! Стрижка по последним трендам, модно и аккуратно! Рекомендую!"
         }
       ],
       "works": [
@@ -555,7 +565,7 @@ const siteData = {
       "name": "Кирова",
       "city": "Домодедово",
       "address": "ул. Кирова, 17, корп. 1",
-      "guide": "Вход со стороны улицы, рядом с магазином «Дары Армении».",
+      "guide": "Вход со стороны улицы. Над дверью вывеска «Барбершоп».",
       "stop": "СК Легенда · 170 м",
       "phones": [
         "+7 (925) 141-52-02",
@@ -569,7 +579,7 @@ const siteData = {
       "maps": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/",
       "route": "https://yandex.ru/maps/?rtext=~55.432975,37.753119&rtt=auto",
       "interior": "k03.jpg",
-      "entrance": "k05.jpg",
+      "entrance": "entrance-k.jpg",
       "features": [
         "Парковка",
         "Велопарковка",
@@ -679,31 +689,36 @@ const siteData = {
           "name": "Инкогнито 4942",
           "date": "06.12.2026",
           "summary": "Мастер внимательно выслушал клиента и работал аккуратно. Стрижка получилась такой, как ожидал посетитель.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=PLnzPNA86f3iRTQXRq-UE4raIInE6SRFY"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=PLnzPNA86f3iRTQXRq-UE4raIInE6SRFY",
+          "text": "Отличное место! Остался очень доволен визитом - всё прошло на высшем уровне. Мастер внимательно выслушал пожелания, работал аккуратно и профессионально, результат полностью оправдал ожидания."
         },
         {
           "name": "елена к.",
           "date": "08.12.2026",
           "summary": "Семья ходит к Кудрату несколько лет. Сын доволен результатом, а сотрудники салона приветливы.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=_xh8sisBoBLR1qFPEfkGlfZRqcGSXV"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=_xh8sisBoBLR1qFPEfkGlfZRqcGSXV",
+          "text": "Хочу выразить большую благодарность всем мастерам этого салона,особенно Кудрату .это наш мастер уже на протяжении нескольких лет .всегда ребята приветливые и всегда все на высшем уровне .Сын всегда доволен ,и ходит только к Кудрату .иногда он отсутствует,и мы пользуемся услугами ребят .все супер.желаю всего самого наилучшего и развиваться и открываться еще и еще 🎉🎉🎉добавляю пару фоточек в 24 году мы стриглись со всякими разными рисунками .мамы,советую ,кудрат делает очень красивые рисунки 👌"
         },
         {
           "name": "Юсуф",
           "date": "07.12.2026",
           "summary": "Клиент отметил аккуратную, стильную стрижку Руслана и внимательное отношение.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=6ePoLQKC1p-79rM3yFZ0vuuIv5rDepvMM"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=6ePoLQKC1p-79rM3yFZ0vuuIv5rDepvMM",
+          "text": "Руслан — отличный барбер и настоящий профессионал своего дела! Стрижка на высшем уровне, всё аккуратно и стильно. Приятная атмосфера и внимательное отношение к клиенту. Однозначно рекомендую!"
         },
         {
           "name": "Оятилло",
           "date": "07.12.2026",
           "summary": "Кудрат предложил клиенту подходящую форму. Посетитель остался доволен стрижкой и ровным контуром бороды.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=uI2EqlOXU7jb3ygU-oAuwlgO7QxmNuL"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=uI2EqlOXU7jb3ygU-oAuwlgO7QxmNuL",
+          "text": "Отличное место! Делал стрижку + бороду все на высшем уровне. Мастер Кудрат сразу понял, что я хочу, посоветовал форму, которая мне реально подошла. Стрижка аккуратная, борода - ровная, без косяков. Атмосфера очень уютная, по-мужски: тихо, спокойно, можно расслабиться, чай/кофе предложили. Никакой суеты. то, что надо. В общем, мужская сфера Теперь только сюда. Рекомендую!💈"
         },
         {
           "name": "Даниил",
           "date": "07.12.2026",
           "summary": "Давний клиент Руслана пришёл к нему в новый салон. Отдельно отметил результат и впечатление от помещения.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=oGqLTtXGFI9YO4xnKapx4t98pMPSwvN"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/reviews/?reviews%5BreviewId%5D=oGqLTtXGFI9YO4xnKapx4t98pMPSwvN",
+          "text": "Ну че народ, сегодня был у Руслана, в новом месте, хожу у нему уже очень долго Ну Руслан как всегда, Вышка 5 баллов Место новое тоже прикольное, уже уровень выше В принципе все круто Пацаны красавчики"
         }
       ],
       "works": [
@@ -866,31 +881,36 @@ const siteData = {
           "name": "Павел Нисковских",
           "date": "03.05.2026",
           "summary": "Автору подошёл график, оценил возможность предварительной записи и отметил, что Асад прислушался к пожеланиям.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=Qsm1cAfwfQGQzZQc5CryOFiBD6f4Gmjq"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=Qsm1cAfwfQGQzZQc5CryOFiBD6f4Gmjq",
+          "text": "Очень удобное время работы! Когда уже никто не работает, а они ещё работают!) и это прекрасно! Стригся у мастера Асада, видно, что человек с опытом и внимательно слушает пожелания, да и результат соответствует! Я доволен! Так что Асада могу однозначно рекомендовать! Вроде ничего особенного, в стрижке, но и меня он удивил в хорошем смысле! Тем более есть с чем сравнивать! Вообщем: Обслуживание на высоте! Персонал - несколько человек, что тоже удобно! Есть возможность записи заранее! Также можно помыть и голову! Ну а что касается цены, так я понял по своему карману, что здесь самые демократичные расценки в городе! И на минуточку не в ущерб качеству!!!"
         },
         {
           "name": "Валентина Данилевич",
           "date": "22.07.2026",
           "summary": "Автор благодарит Абу за стрижку мужа и оформление бороды в выбранном стиле.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=ITEs6CEVnQUhMGH4Goc66ulVosaRcuIz"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=ITEs6CEVnQUhMGH4Goc66ulVosaRcuIz",
+          "text": "Хочу выразить большую благодарность мастеру Абу, действительно профессионал с большой буквы....муж всегда посещает салоны в Турции (он от туда) и очень требовательно относиться к данному обслуживанию . Стрижка волос,бритьё бороды (итальянка) просто 🔥. Спасибо огромное Абу вы специалист своего дела."
         },
         {
           "name": "L. S.",
           "date": "12.09.2026",
           "summary": "Автор с сыном ходит к Умару и ценит аккуратность и соблюдение пожеланий.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=WaCrD8PHTm5XriVIePWB1Wlzue4zFzr"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=WaCrD8PHTm5XriVIePWB1Wlzue4zFzr",
+          "text": "Большое спасибо мастерам! Ходим к Умару с сыном, всегда очень аккуратно и по запросу выполняет стрижку) цены доступные и вполне демократичные. Процветания Вашему делу!"
         },
         {
           "name": "Галстян Антон",
           "date": "03.08.2026",
           "summary": "Клиент похвалил скорость работы и результат, после визита планирует ходить к тому же мастеру.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=eeBjklUEkzP6V49QQtQ7lQolgEPBID5e"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=eeBjklUEkzP6V49QQtQ7lQolgEPBID5e",
+          "text": "Мухаммад очень хороший барьер, подстриг быстро и шикарно, всегда теперь буду к нему ходить стричься!"
         },
         {
           "name": "Ахмадилло Кадыров",
           "date": "04.11.2025",
           "summary": "Клиент отдельно отметил работу Нигмата и остался полностью доволен результатом.",
-          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=cNjac_fqh368nyMEu3BsnGlmxhCkhmL"
+          "source": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/reviews/?reviews%5BreviewId%5D=cNjac_fqh368nyMEu3BsnGlmxhCkhmL",
+          "text": "Стрижка вышла просто невероятной! Мастер Нигмат действительно профессионал и знает свою работу. Я доволен результатом на все 100%."
         }
       ],
       "works": [
@@ -959,16 +979,25 @@ const siteData = {
       "name": "Абдулла",
       "branch": "b",
       "rating": "4,9 · 51 оценка",
-      "description": "Мужские стрижки и оформление бороды.",
+      "description": "Клиенты называют его мастером с золотыми руками. Семьи, которые стриглись у него в Домодедове, теперь ездят к нему в Барыбино.",
       "image": "abdulla.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_2076320/master/4464852",
       "direct": true
     },
     {
+      "name": "Кудрат",
+      "branch": "k",
+      "rating": "1 отзыв в YCLIENTS",
+      "description": "Мастер детских стрижек и рисунков машинкой. Дети спокойно сидят в кресле, а взрослым он подбирает форму стрижки и бороды.",
+      "image": "master-kudrat.jpg",
+      "link": "https://n1552737.yclients.ru/company/1398891/personal/select-master?o=",
+      "direct": false
+    },
+    {
       "name": "Достон",
       "branch": "p",
       "rating": "5,0 · 87 оценок",
-      "description": "Гости отмечают аккуратную работу и внимание к деталям.",
+      "description": "Делает всё до мелочей, быстро и с юмором. Записаться можно в тот же день.",
       "image": "master-doston.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1729383/master/4379223",
       "direct": true
@@ -977,7 +1006,7 @@ const siteData = {
       "name": "Абдулла",
       "branch": "p",
       "rating": "5,0 · 10 оценок",
-      "description": "Гости отмечают, что мастер учитывает пожелания к стрижке.",
+      "description": "Стрижёт аккуратно и со вкусом, всегда учитывает пожелания клиента.",
       "image": "master-abdulla-p.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1729383/master/4379205",
       "direct": true
@@ -995,35 +1024,17 @@ const siteData = {
       "name": "Руслан",
       "branch": "p",
       "rating": "5,0 · 106 оценок",
-      "description": "Посетители ценят внимание к деталям и подход к детям.",
+      "description": "Находит подход к детям, предлагает варианты и внимателен к деталям.",
       "image": "master-ruslan-p.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1729383/master/4054981",
-      "direct": true
-    },
-    {
-      "name": "Бек",
-      "branch": "p",
-      "rating": "",
-      "description": "Услуги и свободное время доступны в записи филиала.",
-      "image": "master-bek.jpg",
-      "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1729383/master/4627032",
       "direct": true
     },
     {
       "name": "Руслан",
       "branch": "k",
       "rating": "2 отзыва в YCLIENTS",
-      "description": "Гости отмечают аккуратные стрижки и внимательное отношение.",
+      "description": "Аккуратные, стильные стрижки. Клиенты ходят к нему годами и переходят за ним в новый филиал.",
       "image": "master-ruslan-k.jpg",
-      "link": "https://n1552737.yclients.ru/company/1398891/personal/select-master?o=",
-      "direct": false
-    },
-    {
-      "name": "Кудрат",
-      "branch": "k",
-      "rating": "1 отзыв в YCLIENTS",
-      "description": "Гости рекомендуют за стрижки и подбор формы бороды.",
-      "image": "master-kudrat.jpg",
       "link": "https://n1552737.yclients.ru/company/1398891/personal/select-master?o=",
       "direct": false
     },
@@ -1031,7 +1042,7 @@ const siteData = {
       "name": "Абу",
       "branch": "s",
       "rating": "5,0 · 25 оценок",
-      "description": "В отзывах отмечают стрижки и оформление бороды.",
+      "description": "Стрижка и бритьё бороды для самых требовательных клиентов. Его называют профессионалом с большой буквы.",
       "image": "master-abu.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1716765/master/4056200",
       "direct": true
@@ -1040,7 +1051,7 @@ const siteData = {
       "name": "Умар",
       "branch": "s",
       "rating": "4,6 · 61 оценка",
-      "description": "Гости отмечают модельные стрижки и аккуратную работу с детьми.",
+      "description": "К нему ходят отцы с сыновьями: стрижёт аккуратно и точно по запросу.",
       "image": "master-umar.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1716765/master/3721303",
       "direct": true
@@ -1049,7 +1060,7 @@ const siteData = {
       "name": "Нигмат",
       "branch": "s",
       "rating": "5,0 · 2 оценки",
-      "description": "Гости рекомендуют мастера за мужские стрижки.",
+      "description": "Клиенты довольны результатом на все 100% и называют его профессионалом.",
       "image": "master-nigmat.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1716765/master/4617709",
       "direct": true
@@ -1058,9 +1069,18 @@ const siteData = {
       "name": "Мухаммед",
       "branch": "s",
       "rating": "5,0 · 1 оценка",
-      "description": "В отзывах отмечают скорость и результат стрижки.",
+      "description": "Стрижёт быстро и красиво. Клиенты пишут, что теперь будут ходить только к нему.",
       "image": "master-muhammed.jpg",
       "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1716765/master/4254053",
+      "direct": true
+    },
+    {
+      "name": "Бек",
+      "branch": "p",
+      "rating": "",
+      "description": "Мастер филиала на Племхозском. Свободное время и услуги видны в онлайн-записи.",
+      "image": "master-bek.jpg",
+      "link": "https://dikidi.ru/ru/profile/muzhskaya_sfera_1729383/master/4627032",
       "direct": true
     }
   ]

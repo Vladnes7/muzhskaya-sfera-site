@@ -21,7 +21,7 @@ const moscowClock = new Intl.DateTimeFormat('ru-RU', {
 function statusFor(branch, now = new Date()) {
   const hour = Number(moscowClock.formatToParts(now).find(part => part.type === 'hour').value);
   const [opens, closes] = branch.hours;
-  if (hour >= opens && hour < closes) return [true, 'Открыто до ' + time(closes)];
+  if (hour >= opens && hour < closes) return [true, 'Открыто сейчас · до ' + time(closes)];
   const day = hour < opens ? 'сегодня' : 'завтра';
   return [false, 'Закрыто · откроется ' + day + ' в ' + time(opens)];
 }
@@ -42,6 +42,21 @@ function refreshStatuses() {
 function link(url, label, style = 'ghost', newTab = false) {
   return `<a href="${escape(url)}" ${newTab ? external : ''} class="button button-${style}">${escape(label)}</a>`;
 }
+
+const symbols = {
+  phone: '<path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3-1-6-4-7-7l2-2Z"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
+  vk: '<path d="M2 7h3c.4 4 1.8 6.2 4.1 7.5V7h3v4.3c1.9-.5 3.2-2 4.2-4.3h3c-.9 2.4-2.3 4.1-4 5.3 1.9.9 3.5 2.5 4.8 5h-3.3c-1.1-1.8-2.6-3-4.7-3.4v3.4h-.6C5.7 17.3 2.7 13.4 2 7Z"/>',
+  telegram: '<path d="m3 11 18-7-3.4 16-5.3-4.5-2.7 2.6.4-4.4 7.4-6.1L8 13Z"/>',
+  whatsapp: '<path d="M12 2.6a9.3 9.3 0 0 0-8.1 14L3 21l4.6-1.1A9.3 9.3 0 1 0 12 2.6Z"/><path d="M8.2 7.7c-.8.6-.7 1.8-.2 2.8 1.2 2.4 3.3 4.4 6 5.2 1.2.4 2.3 0 2.7-1l-2.5-1.5-1 1c-1.3-.6-2.6-1.7-3.2-3l.8-.9-1.2-2.6Z"/>',
+};
+const icon = name => `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${symbols[name]}</svg>`;
+const socialLinks = [
+  ['vk', 'ВКонтакте', 'https://vk.ru/barber_kudreet'],
+  ['telegram', 'Telegram', 'https://t.me/89919505151'],
+  ['whatsapp', 'WhatsApp', 'https://wa.me/79266844849']
+];
 
 const easeOut = 'cubic-bezier(.22,.74,.24,1)';
 const panelAnimations = new WeakMap();
@@ -70,10 +85,10 @@ function replacePanel(element, markup, animate) {
 
 function segmentGroup(element, options, selected, onSelect) {
   element.setAttribute('role', 'group');
-  const signature = options.map(([key, label]) => key + ':' + label).join('|');
+  const signature = options.map(([key, label, count]) => key + ':' + label + ':' + (count ?? '')).join('|');
   if (element.dataset.options !== signature) {
     const focused = element.contains(document.activeElement);
-    element.innerHTML = options.map(([key, label]) => `<button type="button" class="pill" data-key="${escape(key)}" aria-pressed="false">${escape(label)}</button>`).join('');
+    element.innerHTML = options.map(([key, label, count]) => `<button type="button" class="pill" data-key="${escape(key)}" aria-pressed="false">${escape(label)}${count !== undefined ? `<sup>${count}</sup>` : ''}</button>`).join('');
     element.dataset.options = signature;
     if (focused) element.querySelector('button').focus({ preventScroll: true });
   }
@@ -95,28 +110,36 @@ function segmentGroup(element, options, selected, onSelect) {
 }
 
 function renderLocations() {
-  $('location-grid').innerHTML = branches.map(b => `
-    <article class="location-card">
-      <div class="location-visual">
-        <div class="location-photo">
-          <img src="${photo(b.interior)}" alt="Интерьер филиала «${b.name}»" width="1000" height="650" loading="lazy">
-          <span>${b.city}</span>
-        </div>
-        <div class="location-body">
-          ${statusMarkup(b)}
-          <div><h3 class="display">${b.name}</h3><p>${b.address}</p></div>
-        </div>
+  $('location-grid').innerHTML = branches.map((b, i) => `
+    <article class="loc-card" id="filial-card-${b.key}" aria-labelledby="loc-${b.key}">
+      <div class="loc-media"><img src="${photo(b.interior)}" alt="Интерьер филиала «${b.name}»" width="1000" height="650" loading="lazy"></div>
+      <div class="loc-top"><span class="loc-n display" aria-hidden="true">${pad(i + 1)}</span><span class="loc-tag">${icon('pin')}<span>${b.address}</span></span></div>
+      <div class="loc-body">
+        ${statusMarkup(b)}
+        <h3 class="display" id="loc-${b.key}">${b.name}</h3>
+        <button type="button" class="loc-cue" aria-expanded="false" aria-controls="loc-more-${b.key}">Подробнее <span aria-hidden="true">→</span><span class="visually-hidden"> о филиале ${b.name}</span></button>
+        <div class="loc-more" id="loc-more-${b.key}"><div class="loc-more-in">
+          <p class="loc-landmark">${b.guide}</p>
+          <dl class="loc-facts">
+            <div><dt>${icon('pin')} Адрес</dt><dd>${b.address}<br>${b.city}</dd></div>
+            <div><dt>${icon('phone')} Телефон</dt><dd>${b.phones.map(n => `<a href="${phone(n)}">${n}</a>`).join('<br>')}</dd></div>
+            <div><dt>${icon('calendar')} Часы</dt><dd>Каждый день, ${hours(b)}</dd></div>
+          </dl>
+          <p class="loc-serves">${b.stop}</p>
+          <div class="loc-ctas">${link(b.booking, 'Записаться · ' + b.name, 'primary', true)}${link(b.route, 'Маршрут', 'ghost', true)}</div>
+        </div></div>
       </div>
-      <details class="location-details">
-        <summary>Подробнее о филиале</summary>
-        <div class="location-expanded">
-          <p>${b.guide} <span class="muted">${b.stop}.</span></p>
-          <p><a href="${phone(b.phones[0])}">${b.phones[0]}</a> · ${hours(b)}</p>
-          <div class="actions">${link(b.booking, 'Записаться', 'primary', true)}${link(b.route,'Маршрут','ghost',true)}</div>
-          <a class="address-link" href="#filial-${b.key}">Фото входа и контакты</a>
-        </div>
-      </details>
     </article>`).join('');
+  document.querySelectorAll('.loc-card').forEach(card => {
+    const cue = card.querySelector('.loc-cue');
+    cue.addEventListener('click', () => {
+      const open = !card.classList.contains('is-open');
+      document.querySelectorAll('.loc-card.is-open').forEach(other => { if (other !== card) { other.classList.remove('is-open'); other.querySelector('.loc-cue').setAttribute('aria-expanded', 'false'); } });
+      card.classList.toggle('is-open', open);
+      cue.setAttribute('aria-expanded', String(open));
+    });
+  });
+  $('nav-drop-list').innerHTML = branches.map(b => `<li><a class="nav-drop-link" href="#filial-card-${b.key}" data-branch="${b.key}"><span class="nav-drop-title">${b.name}</span><span class="nav-drop-sub">${b.address}, ${b.city}</span>${statusMarkup(b)}</a></li>`).join('');
   $('contact-grid').innerHTML = branches.map(b => `
     <article class="contact-card" id="filial-${b.key}" tabindex="-1">
       <img class="entrance" src="${entrance(b)}" alt="Вход в барбершоп «Мужская Сфера», ${b.name}" loading="lazy" width="900" height="700">
@@ -135,14 +158,14 @@ function renderLocations() {
     </article>`).join('');
   $('footer-branches').innerHTML = branches.map(b => `
     <article class="footer-card"><div class="footer-card-head"><h3>${b.name}</h3>${statusMarkup(b)}</div>
-      <a href="${phone(b.phones[0])}">${b.phones[0]}</a>
-      <a href="${b.route}" ${external}>${b.address}</a>
-      <a href="${b.booking}" ${external}>Запись в филиал</a>
+      <a href="${phone(b.phones[0])}">${icon('phone')}<strong>${b.phones[0]}</strong></a>
+      <a href="${b.route}" ${external}>${icon('pin')}<span>${b.address}<small>${b.city}</small></span></a>
+      <a href="${b.booking}" ${external}>${icon('calendar')}<span>Запись в филиал</span></a>
     </article>`).join('');
   $('drawer-locations').innerHTML = branches.map(b => `
     <article class="drawer-card"><div class="drawer-card-main"><img src="${photo(b.interior)}" alt="" width="90" height="82" loading="lazy">
       <div><h4>${b.name}</h4><p>${b.address}</p>${statusMarkup(b)}</div></div>
-      <div class="drawer-actions"><a href="${b.booking}" ${external}>Запись</a><a href="${phone(b.phones[0])}">Звонок</a><a href="${b.route}" ${external}>Маршрут</a></div>
+      <div class="drawer-actions"><a href="${b.booking}" ${external}>Записаться</a><a href="${phone(b.phones[0])}">Позвонить</a><a href="${b.route}" ${external}>Маршрут</a></div>
     </article>`).join('');
 }
 
@@ -170,25 +193,22 @@ function renderPrices(animate = false) {
 }
 
 let galleryBranch = 'b';
-let galleryCategory = 'works';
 let photos = [];
 let lightboxIndex = 0;
 const lightbox = $('lightbox');
 function renderGallery(animate = false) {
   const b = branchByKey.get(galleryBranch);
-  photos = b[galleryCategory];
+  photos = b.works.flatMap((image, index) => {
+    const room = b.rooms[index / 3];
+    return room ? [image, room] : [image];
+  });
+  photos.push(...b.rooms.slice(Math.ceil(b.works.length / 3)));
   segmentGroup($('gallery-branches'), branchOptions, galleryBranch, key => {
     galleryBranch = key;
     renderGallery(true);
   });
-  segmentGroup($('gallery-categories'), [['works','Стрижки'],['rooms','Интерьер']], galleryCategory, key => {
-    galleryCategory = key;
-    renderGallery(true);
-  });
-  $('gallery-grid').dataset.mode = galleryCategory;
   const shots = photos.map((image,index) => `<button class="gallery-shot" type="button" data-photo="${index}" aria-label="Открыть фото ${index + 1}. ${escape(image.alt)}">
-    <img src="${photo(image.thumb || image.file)}" alt="${escape(image.alt)}" width="600" height="500" loading="lazy">
-    <span class="shot-expand" aria-hidden="true">+</span>
+    <img src="${photo(image.thumb || image.file)}" alt="" width="600" height="500" loading="lazy">
   </button>`).join('');
   replacePanel($('gallery-grid'), shots, animate);
   $('gallery-link').innerHTML = link(b.maps + 'gallery/', 'Все фото на Яндекс Картах', 'ghost', true);
@@ -214,7 +234,6 @@ function showPhoto(index) {
       target.animate([{ opacity: .3, transform: 'scale(.988)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 260, easing: easeOut });
     });
   }
-  $('lightbox-caption').textContent = image.alt;
   $('lightbox-position').textContent = `${lightboxIndex + 1} / ${photos.length}`;
   $('lightbox-prev').disabled = $('lightbox-next').disabled = photos.length < 2;
 }
@@ -228,18 +247,18 @@ const wrapIndex = (index, length) => (index + length) % length;
 
 function renderTeam(animate = false) {
   teamList = teamBranch === 'all' ? masters : masters.filter(master => master.branch === teamBranch);
-  segmentGroup($('team-branches'), [['all','Все мастера'], ...branchOptions], teamBranch, key => {
+  segmentGroup($('team-branches'), [['all','Все'], ...branchOptions].map(([key, label]) => [key, label, key === 'all' ? masters.length : masters.filter(m => m.branch === key).length]), teamBranch, key => {
     teamBranch = key;
     renderTeam(true);
   });
   track.innerHTML = teamList.map((master, index) => {
     const branch = branchByKey.get(master.branch);
-    const src = (master.branch === 'b' ? 'assets/' : photo('')) + master.image;
+    const src = photo('studio-' + master.image);
     const picture = master.image
-      ? `<img class="portrait" src="${escape(src)}" alt="${escape('Барбер ' + master.name)}" width="365" height="460" loading="lazy" draggable="false">`
+      ? `<img class="portrait" src="${escape(src)}" data-fallback="${escape(master.image === 'abdulla.jpg' ? 'assets/abdulla.jpg' : photo(master.image))}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');this.classList.add('is-fallback')}" alt="${escape('Барбер ' + master.name)}" width="365" height="460" loading="lazy" draggable="false">`
       : '<div class="no-portrait" aria-hidden="true"></div>';
     return `<article class="master-card">${picture}
-      <div class="master-info"><span class="eyebrow">Барбер · ${branch.name}</span><h3 class="display silver">${escape(master.name)}</h3></div>
+      <div class="master-info"><span class="eyebrow">Барбер · ${branch.name}</span><h3 class="display chrome">${escape(master.name)}</h3></div>
       <button class="master-select" type="button" data-master="${index}" tabindex="-1" aria-label="${escape('Показать мастера: ' + master.name)}"></button>
     </article>`;
   }).join('');
@@ -334,21 +353,50 @@ track.addEventListener('keydown', event => {
 $('team-prev').addEventListener('click', () => moveTeam(teamIndex - 1));
 $('team-next').addEventListener('click', () => moveTeam(teamIndex + 1));
 
-let reviewBranch = 'b';
-function renderReviews(animate = false) {
-  const b = branchByKey.get(reviewBranch);
-  segmentGroup($('review-branches'), branchOptions, reviewBranch, key => {
-    reviewBranch = key;
-    renderReviews(true);
-  });
-  const cards = b.reviews.map(review => `<article class="review">
-    <div class="review-stars" aria-label="5 из 5">★★★★★</div>
-    <p>${escape(review.summary)}</p>
-    <div><strong>${escape(review.name)}</strong><a href="${escape(review.source)}" ${external}>${escape(review.date)} · Оригинал на Яндекс Картах</a></div>
-  </article>`).join('');
-  replacePanel($('review-grid'), cards, animate);
-  $('review-link').innerHTML = link(b.maps + 'reviews/', 'Отзывы на Яндекс Картах · ' + b.name, 'ghost', true);
+const allReviews = branches.flatMap(b => b.reviews.map(review => ({ ...review, branch: b })));
+const reviewTrack = $('review-track');
+function renderReviews() {
+  reviewTrack.innerHTML = allReviews.map(review => `<li class="review-card">
+    <div class="review-meta"><span class="review-stars" aria-label="5 из 5">★★★★★</span><span class="review-source">Яндекс Карты</span></div>
+    <blockquote><p>${escape(review.text || review.summary)}</p></blockquote>
+    ${review.source ? `<a class="review-more" href="${escape(review.source)}" ${external}>Читать на Картах <span aria-hidden="true">→</span></a>` : ''}
+    <footer class="review-author"><img src="assets/yandex-maps.png" alt="" width="18" height="18" loading="lazy"><span><strong>${escape(review.name)}</strong><small>${escape(review.branch.name)} · ${escape(review.date)}</small></span></footer>
+  </li>`).join('');
+  updateReviews();
 }
+function reviewGeometry() {
+  const card = reviewTrack.querySelector('.review-card');
+  if (!card) return { step: 1, visible: 1 };
+  const gap = parseFloat(getComputedStyle(reviewTrack).columnGap) || 0;
+  const step = card.getBoundingClientRect().width + gap;
+  return { step, visible: Math.max(1, Math.round((reviewTrack.clientWidth + gap) / step)) };
+}
+function updateReviews() {
+  const { step, visible } = reviewGeometry();
+  const first = Math.min(allReviews.length - visible, Math.round(reviewTrack.scrollLeft / step));
+  const last = Math.min(allReviews.length, first + visible);
+  const pages = Math.ceil(allReviews.length / visible);
+  const page = Math.min(pages - 1, Math.round(first / visible));
+  $('review-count').innerHTML = `${pad(first + 1)}${visible > 1 ? '–' + pad(last) : ''} <small>/ ${allReviews.length}</small>`;
+  const bar = $('review-progress');
+  if (bar.children.length !== pages) bar.innerHTML = '<i></i>'.repeat(pages);
+  Array.from(bar.children).forEach((item, index) => item.classList.toggle('on', index <= page));
+  $('review-prev').disabled = first <= 0;
+  $('review-next').disabled = last >= allReviews.length;
+}
+function moveReviews(direction) {
+  const { step, visible } = reviewGeometry();
+  reviewTrack.scrollBy({ left: direction * step * visible, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+}
+$('review-prev').addEventListener('click', () => moveReviews(-1));
+$('review-next').addEventListener('click', () => moveReviews(1));
+reviewTrack.addEventListener('scroll', () => requestAnimationFrame(updateReviews), { passive: true });
+reviewTrack.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  moveReviews(event.key === 'ArrowLeft' ? -1 : 1);
+});
+addEventListener('resize', () => requestAnimationFrame(updateReviews));
 
 const totalReviews = branches.reduce((sum, b) => sum + b.reviewCount, 0);
 const rated = branches.filter(b => b.rating !== null);
@@ -360,7 +408,7 @@ document.querySelectorAll('[data-total-reviews]').forEach(element => {
 const ratingText = average.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 $('public-rating').textContent = ratingText;
 $('hero-score').textContent = ratingText;
-$('rating-note').textContent = `${totalRatings.toLocaleString('ru-RU')} оценка по трём филиалам с рейтингом`;
+$('rating-note').textContent = `${totalRatings.toLocaleString('ru-RU')} оценка клиентов на Яндекс Картах · ${totalReviews.toLocaleString('ru-RU')} отзывов`;
 
 function openChooser(action) {
   $('chooser-title').textContent = { book:'Где записаться?', call:'Куда позвонить?', reviews:'Отзывы по филиалам' }[action];
@@ -375,6 +423,10 @@ function openChooser(action) {
   $('chooser').showModal();
 }
 
+for (const id of ['footer-social-links', 'drawer-social-links']) {
+  $(id).innerHTML = socialLinks.map(([name, label, href]) =>
+    `<a href="${href}" ${external}>${icon(name)}<span>${label}</span></a>`).join('');
+}
 renderLocations();
 renderPrices();
 renderGallery();
@@ -394,6 +446,24 @@ menuTrigger.addEventListener('click', () => {
   menuTrigger.setAttribute('aria-expanded', 'true');
 });
 menu.addEventListener('close', () => menuTrigger.setAttribute('aria-expanded', 'false'));
+menu.querySelector('.drawer-nav').addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const hash = anchor.getAttribute('href');
+  const target = document.querySelector(hash);
+  if (!target) return;
+  event.preventDefault();
+  if (menu.contains(target)) {
+    target.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    target.focus({ preventScroll: true });
+    return;
+  }
+  menu.addEventListener('close', () => {
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    target.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+  }, { once: true });
+  closeDialog(menu);
+});
 
 function closeDialog(dialog) {
   if (!dialog.open || dialog.hasAttribute('data-closing')) return;
@@ -442,12 +512,14 @@ document.querySelectorAll('details > summary').forEach(summary => {
     details.open = opening;
     const to = details.getBoundingClientRect().height;
     details.open = true;
+    details.dataset.expanding = String(opening);
     const animation = details.animate([{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }], {
-      duration: 370, easing: easeOut, fill: 'both'
+      duration: details.closest('.faq-list') ? 450 : 370, easing: easeOut, fill: 'both'
     });
     detailsAnimations.set(details, { animation, opening });
     animation.onfinish = () => {
       details.open = opening;
+      delete details.dataset.expanding;
       detailsAnimations.delete(details);
       animation.cancel();
     };
@@ -483,7 +555,25 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
   const observer = new IntersectionObserver(records => records.forEach(record => {
     if (!record.isIntersecting) return;
     record.target.classList.add('in-view');
-    observer.unobserve(record.target);
   }), { threshold: .35 });
   document.querySelectorAll('.sweep').forEach(node => observer.observe(node));
 }
+
+const dropButton = document.querySelector('.nav-drop-btn');
+const dropList = $('nav-drop-list');
+const setDrop = open => { dropButton.setAttribute('aria-expanded', String(open)); dropList.hidden = !open; };
+dropButton.addEventListener('click', event => { event.stopPropagation(); setDrop(dropList.hidden); });
+document.addEventListener('click', event => { if (!event.target.closest('.nav-drop')) setDrop(false); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && !dropList.hidden) { setDrop(false); dropButton.focus(); } });
+dropList.addEventListener('click', event => {
+  const anchor = event.target.closest('[data-branch]');
+  if (!anchor) return;
+  setDrop(false);
+});
+if (matchMedia('(hover: hover)').matches) {
+  const dropWrap = document.querySelector('.nav-drop');
+  let dropTimer;
+  dropWrap.addEventListener('pointerenter', () => { clearTimeout(dropTimer); setDrop(true); });
+  dropWrap.addEventListener('pointerleave', () => { dropTimer = setTimeout(() => setDrop(false), 160); });
+}
+addEventListener('scroll', () => { if (!dropList.hidden) setDrop(false); }, { passive: true });

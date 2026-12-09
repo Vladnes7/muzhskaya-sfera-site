@@ -9,19 +9,20 @@
   <meta property="og:description" content="Четыре барбершопа. Выберите удобный адрес, услугу и мастера.">
   <meta property="og:type" content="website">
   <title>Мужская Сфера — барбершоп в Домодедове и Ступине</title>
-  <link rel="icon" href="assets/logo-96.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/b3f319e3289c7ecf-s.p.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="data.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=ref4">
+  <script src="data.js?v=ref4" defer></script>
+  <script src="site.js?v=ref4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="Мужская Сфера, на главную"><img src="assets/logo-96.jpg" alt="" width="42" height="48"><span>МУЖСКАЯ СФЕРА<small>БАРБЕРШОП</small></span></a>
+      <a class="brand" href="#top" aria-label="Мужская Сфера, на главную"><img src="assets/logo-shield-192.png" alt="" width="42" height="50"><span>МУЖСКАЯ СФЕРА<small>БАРБЕРШОП</small></span></a>
       <nav class="desktop-nav" aria-label="Основное меню">
-        <a href="#uslugi">Услуги и цены</a><a href="#galereya">Галерея</a><a href="#lokatsii">Филиалы</a><a href="#otzyvy">Отзывы</a><a href="#voprosy">Вопросы</a><a href="#kontakty">Контакты</a>
+        <a href="#uslugi">Услуги и цены</a><a href="#galereya">Галерея</a><div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-drop-list">Филиалы<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="nav-drop-list" id="nav-drop-list" hidden></ul></div><a href="#otzyvy">Отзывы</a><a href="#voprosy">Вопросы</a><a href="#kontakty">Контакты</a>
       </nav>
       <div class="header-actions">
         <button class="button button-ghost header-call" type="button" data-choice="call">Позвонить</button>
@@ -38,10 +39,10 @@
         <img src="assets/hero-d.jpg" srcset="assets/hero-d-1100.jpg 1100w, assets/hero-d.jpg 1672w" sizes="100vw" fetchpriority="high" alt="Барбер стрижёт клиента машинкой" width="1672" height="942">
       </picture>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Барбершоп в Домодедове и Ступине</p>
+        <p class="eyebrow">Сеть барбершопов · 4 филиала</p>
         <h1 class="hero-title silver sheen" id="hero-title"><span>Мужская</span> <span>Сфера</span></h1>
         <div class="hero-bottom">
-        <p class="hero-lead">Мужские и детские стрижки, оформление бороды и бритьё. Четыре барбершопа в Домодедове и Ступине. Выберите удобный адрес и запишитесь онлайн.</p>
+        <p class="hero-lead">Мужские и детские стрижки, борода и бритьё опасной бритвой. Барыбино, Племхозский, Кирова и Ступино: открыты каждый день, запись онлайн к своему мастеру за минуту.</p>
         <div class="actions">
           <button type="button" class="button button-primary" data-choice="book">Записаться онлайн</button>
           <button type="button" class="button button-ghost" data-choice="call">Позвонить</button>
@@ -74,7 +75,6 @@
         </header>
         <div class="control-stack">
           <div id="gallery-branches" class="segments" aria-label="Филиал в галерее"></div>
-          <div id="gallery-categories" class="categories" aria-label="Категория фотографий"></div>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
         <div class="section-actions" id="gallery-link"></div>
@@ -84,8 +84,8 @@
     <section id="lokatsii" class="section locations">
       <div class="wrap">
         <header class="section-head branch-head">
-          <div><p class="eyebrow">Филиалы</p><h2 class="display">Четыре <span class="outline sweep">барбершопа</span></h2></div>
-          <p>Три адреса в Домодедове и один в Ступине. Каждый филиал открыт семь дней в неделю.</p>
+          <div><p class="eyebrow">Наши филиалы</p><h2 class="display"><span class="loc-l1">Четыре</span> <span class="outline sweep loc-l2">барбершопа</span></h2></div>
+          <p>Три адреса в Домодедове и один в Ступине. Открыты каждый день. Выберите тот, что по пути.</p>
         </header>
         <div class="location-grid" id="location-grid"></div>
       </div>
@@ -93,11 +93,14 @@
 
     <section id="komanda" class="section team">
       <div class="wrap">
-        <header class="section-head">
-          <h2 class="display silver sheen">Встречайте команду</h2>
-          <p>Посмотрите, кто работает в вашем филиале, и выберите мастера при записи.</p>
+        <header class="team-head">
+          <div class="team-head-main">
+            <p class="eyebrow">Наша команда</p>
+            <h2 class="display">Наши <span class="silver sheen">барберы</span></h2>
+            <div class="segments" id="team-branches" aria-label="Филиал для просмотра мастеров"></div>
+          </div>
+          <p class="team-lead">В отзывах наших барберов чаще всего хвалят за три вещи: слушают пожелания и стригут точно по запросу, находят подход к детям и ровно оформляют бороду. Многие клиенты годами ходят к одному мастеру и приводят всю семью.</p>
         </header>
-        <div class="segments" id="team-branches" aria-label="Филиал для просмотра мастеров"></div>
         <div class="team-stage" aria-label="Карусель мастеров">
           <div id="team-track" class="team-track" tabindex="0" aria-label="Карточки мастеров. Для переключения используйте стрелки"></div>
           <button class="carousel-arrow carousel-prev" type="button" id="team-prev" aria-label="Предыдущий мастер"><span aria-hidden="true">‹</span></button>
@@ -108,23 +111,28 @@
     </section>
 
     <section id="otzyvy" class="section reviews">
-      <div class="wrap">
-        <header class="section-head">
-          <div><p class="eyebrow">Отзывы</p><h2 class="display silver sheen">Что пишут клиенты</h2></div>
-          <p>Пять отзывов из каждого филиала — о стрижках, работе мастеров и визитах всей семьёй.</p>
-        </header>
-        <button class="rating-card" type="button" data-choice="reviews" aria-label="Показать ссылки на отзывы четырёх филиалов">
+      <div class="wrap reviews-head">
+        <div><p class="eyebrow">Отзывы с Яндекс Карт</p><h2 class="display">Что пишут <span class="silver sheen">клиенты</span></h2></div>
+        <button class="rating-card" type="button" data-choice="reviews" aria-label="Открыть отзывы на Яндекс Картах: выбрать филиал">
           <strong id="public-rating" class="silver">5,0</strong>
+          <span class="rating-rule" aria-hidden="true"></span>
           <span class="rating-copy">
-            <span class="rating-brand"><img class="map-mark" src="assets/yandex-maps.png" alt="" width="24" height="24"> Яндекс Карты</span>
-            <span id="rating-note">По филиалам с опубликованным рейтингом</span>
-            <small><span data-total-reviews>787</span> отзывов о четырёх филиалах</small>
+            <span class="rating-top"><span class="rating-stars" aria-hidden="true">★★★★★</span><img class="map-mark" src="assets/yandex-maps.png" alt="" width="16" height="16"></span>
+            <span id="rating-note">Рейтинг по оценкам клиентов на Яндекс Картах</span>
+            <span class="rating-more">Все отзывы <span aria-hidden="true">→</span></span>
           </span>
-          <span class="rating-action">Все отзывы</span>
         </button>
-        <div id="review-branches" class="segments" aria-label="Филиал для просмотра отзывов"></div>
-        <div id="review-grid" class="review-grid"></div>
-        <div id="review-link" class="section-actions"></div>
+      </div>
+      <div class="wrap">
+        <ul id="review-track" class="review-track" tabindex="0" aria-label="Отзывы клиентов. Листайте стрелками"></ul>
+        <div class="review-controls">
+          <span class="review-count display" id="review-count" aria-live="polite"></span>
+          <div class="review-progress" id="review-progress" aria-hidden="true"></div>
+          <div class="review-arrows">
+            <button class="carousel-arrow review-prev" type="button" id="review-prev" aria-label="Предыдущие отзывы"><span aria-hidden="true">‹</span></button>
+            <button class="carousel-arrow review-next" type="button" id="review-next" aria-label="Следующие отзывы"><span aria-hidden="true">›</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -134,7 +142,7 @@
           <h2 class="display">Перед <span class="silver sheen">визитом</span></h2>
         </header>
         <div class="faq-list">
-          <details open><summary>Как записаться?</summary><p>Нажмите «Записаться онлайн», выберите филиал, услугу и удобное время. Вопросы по визиту можно уточнить по телефону салона.</p></details>
+          <details><summary>Как записаться?</summary><p>Нажмите «Записаться онлайн», выберите филиал, услугу и удобное время. Вопросы по визиту можно уточнить по телефону салона.</p></details>
           <details><summary>Во сколько вы работаете?</summary><p>Ежедневно. Барыбино, Племхозский и Ступино работают с 09:00 до 21:00, Кирова — с 10:00 до 22:00.</p></details>
           <details><summary>Стрижёте детей?</summary><p>Да, во всех четырёх филиалах. В прайсе есть детские стрижки и семейные комплексы. Возрастные условия и цены указаны в прайсе выбранного салона.</p></details>
           <details><summary>Есть цена для пенсионеров?</summary><p>В Барыбине действует тариф от 65 лет, на Племхозском и в Ступине — от 60 лет. Цены есть в прайсе выбранного филиала.</p></details>
@@ -158,15 +166,36 @@
         <div id="contact-grid" class="contact-grid"></div>
       </div>
     </section>
+    <section class="booking-banner" id="novaya-strizhka" aria-labelledby="booking-banner-title">
+      <img class="booking-banner-photo" src="assets/booking-studio.jpg" alt="" width="1600" height="900" loading="lazy">
+      <div class="wrap booking-banner-inner">
+        <h2 class="display silver sheen" id="booking-banner-title">Следующая стрижка<br>в «Мужской Сфере»</h2>
+        <p>Выберите удобный филиал в Домодедове или Ступине, мастера и время. Если нужна помощь с записью, позвоните в салон.</p>
+        <div class="actions">
+          <button class="button button-primary" type="button" data-choice="book">Записаться онлайн</button>
+          <button class="button button-ghost" type="button" data-choice="call">Позвонить</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
+      <div class="footer-head">
+        <a class="footer-logo-link" href="#top" aria-label="Мужская Сфера, наверх"><img src="assets/logo-shield-420.png" alt="" width="96" height="115" loading="lazy"></a>
+        <p class="footer-title display"><span class="ft-l1">Четыре барбершопа,</span> <span class="ft-l2 outline">один стандарт.</span></p>
+        <p class="footer-text">Запишитесь онлайн за минуту или позвоните в удобный филиал. Работаем каждый день.</p>
+      </div>
       <div class="footer-grid">
-        <div class="footer-nav">
-          <a class="brand" href="#top"><img src="assets/logo-96.jpg" alt="" width="42" height="48"><span>МУЖСКАЯ СФЕРА<small>БАРБЕРШОП</small></span></a>
-          <nav aria-label="Разделы в подвале"><a href="#uslugi">Услуги и цены</a><a href="#galereya">Галерея</a><a href="#lokatsii">Филиалы</a><a href="#komanda">Команда</a><a href="#otzyvy">Отзывы</a><a href="blog/">Блог</a></nav>
-          <div class="socials"><a href="https://vk.ru/barber_kudreet" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/89919505151" target="_blank" rel="noopener">Telegram</a></div>
+        <div class="footer-links">
+          <div class="footer-nav">
+            <a class="brand" href="#top"><img src="assets/logo-shield-192.png" alt="" width="42" height="50"><span>МУЖСКАЯ СФЕРА<small>БАРБЕРШОП</small></span></a>
+            <nav aria-label="Разделы в подвале"><a href="#top">Главная</a><a href="#komanda">О нас</a><a href="#uslugi">Услуги и цены</a><a href="#galereya">Галерея</a><a href="blog/">Блог</a><a href="#kontakty">Контакты</a></nav>
+          </div>
+          <section class="footer-socials" aria-labelledby="footer-social-title">
+            <h2 class="eyebrow" id="footer-social-title">Мы в соцсетях</h2>
+            <div class="socials" id="footer-social-links"></div>
+          </section>
         </div>
         <div class="footer-branches" id="footer-branches"></div>
         <div class="footer-book" id="zapis">
@@ -175,19 +204,24 @@
             <img class="footer-photo" src="assets/booking-wall.jpg" alt="Вывеска «Мужская Сфера» на стене барбершопа" loading="lazy" width="1440" height="1080">
           </picture>
           <p class="eyebrow footer-book-label">Онлайн-запись</p>
-          <button class="button button-primary" type="button" data-choice="book">Записаться онлайн</button>
+          <button class="button button-primary" type="button" data-choice="book">Записаться онлайн <span aria-hidden="true">→</span></button>
+          <p class="footer-hours"><span>Каждый день</span><i aria-hidden="true"></i><strong>09:00–21:00</strong></p><p class="footer-hours"><span>Кирова</span><i aria-hidden="true"></i><strong>10:00–22:00</strong></p>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Мужская Сфера</span><a href="#top">Наверх</a></div>
+      <div class="footer-bottom"><span>© 2026 Мужская Сфера</span><a class="back-top" href="#top">Наверх <span aria-hidden="true">↑</span></a></div>
     </div>
   </footer>
 
   <dialog id="menu" class="drawer" aria-labelledby="menu-title">
     <div class="dialog-header"><h2 class="display" id="menu-title">Меню</h2><form method="dialog"><button class="close" aria-label="Закрыть меню">×</button></form></div>
-    <a class="drawer-blog display" href="blog/">Блог</a>
-    <h3 class="drawer-title">Наши магазины</h3>
+    <nav class="drawer-nav" aria-label="Разделы сайта">
+      <a href="#top"><span class="silver sheen">Главная</span></a><a href="#komanda">О нас</a>
+      <a href="#uslugi">Услуги и цены</a><a class="drawer-branch-jump" href="#drawer-shops">Филиалы</a>
+      <a href="#galereya">Галерея</a><a href="blog/">Блог</a><a href="#kontakty">Контакты</a>
+    </nav>
+    <h3 class="drawer-title" id="drawer-shops" tabindex="-1">Наши барбершопы</h3>
     <div class="drawer-locations" id="drawer-locations"></div>
-    <div class="drawer-social socials"><a href="https://vk.ru/barber_kudreet" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/89919505151" target="_blank" rel="noopener">Telegram</a></div>
+    <div class="drawer-social socials" id="drawer-social-links"></div>
   </dialog>
   <dialog id="chooser" class="chooser" aria-labelledby="chooser-title">
     <div class="dialog-header"><h2 id="chooser-title" class="display">Выберите филиал</h2><form method="dialog"><button class="close" aria-label="Закрыть выбор филиала">×</button></form></div>
@@ -195,7 +229,7 @@
   </dialog>
   <dialog id="lightbox" class="lightbox" aria-label="Просмотр фотографии">
     <div class="lightbox-header"><span id="lightbox-position"></span><form method="dialog"><button class="close" aria-label="Закрыть фотографию">×</button></form></div>
-    <figure><img id="lightbox-img" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+    <figure><img id="lightbox-img" alt=""></figure>
     <div class="lightbox-controls">
       <button class="button button-ghost compact" type="button" id="lightbox-prev">Назад</button>
       <button class="button button-ghost compact" type="button" id="lightbox-next">Дальше</button>
