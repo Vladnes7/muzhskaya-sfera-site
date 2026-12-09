@@ -10,7 +10,7 @@ const pad = value => String(value).padStart(2, '0');
 const time = value => pad(value) + ':00';
 const hours = branch => branch.hours.map(time).join('–');
 const photo = file => 'assets/photos/' + file;
-const entrance = branch => branch.key === 'b' ? 'assets/' + branch.entrance : photo(branch.entrance);
+const entrance = branch => photo(branch.entrance);
 const external = 'target="_blank" rel="noopener"';
 const branchOptions = branches.map(branch => [branch.key, branch.name]);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');

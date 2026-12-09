@@ -17,8 +17,8 @@ const siteData = {
       "booking": "https://dikidi.ru/2076320",
       "maps": "https://yandex.ru/maps/org/muzhskaya_sfera/41415905423/",
       "route": "https://yandex.ru/maps/?rtext=~55.269383,37.893822&rtt=auto",
-      "interior": "01.jpg",
-      "entrance": "vhod.jpg",
+      "interior": "room-b.jpg",
+      "entrance": "entrance-b.jpg",
       "features": [
         "Парковка",
         "Вход доступен на коляске",
@@ -293,8 +293,8 @@ const siteData = {
       ],
       "rooms": [
         {
-          "file": "01.jpg",
-          "thumb": "01-s.jpg",
+          "file": "room-b.jpg",
+          "thumb": "room-b-s.jpg",
           "alt": "Интерьер барбершопа в Барыбино"
         },
         {
@@ -325,8 +325,8 @@ const siteData = {
       "booking": "https://dikidi.ru/1729383",
       "maps": "https://yandex.ru/maps/org/muzhskaya_sfera/92341844703/",
       "route": "https://yandex.ru/maps/?rtext=~55.430223,37.752452&rtt=auto",
-      "interior": "p29.jpg",
-      "entrance": "p11.jpg",
+      "interior": "room-p.jpg",
+      "entrance": "entrance-p.jpg",
       "features": [
         "Парковка",
         "Wi-Fi",
@@ -544,7 +544,8 @@ const siteData = {
       ],
       "rooms": [
         {
-          "file": "p29.jpg",
+          "file": "room-p.jpg",
+          "thumb": "room-p-s.jpg",
           "alt": "Общий вид зала и зоны ожидания"
         },
         {
@@ -578,7 +579,7 @@ const siteData = {
       "booking": "https://n1552737.yclients.ru/",
       "maps": "https://yandex.ru/maps/org/muzhskaya_sfera/144347859446/",
       "route": "https://yandex.ru/maps/?rtext=~55.432975,37.753119&rtt=auto",
-      "interior": "k03.jpg",
+      "interior": "room-k.jpg",
       "entrance": "entrance-k.jpg",
       "features": [
         "Парковка",
@@ -729,7 +730,8 @@ const siteData = {
       ],
       "rooms": [
         {
-          "file": "k03.jpg",
+          "file": "room-k.jpg",
+          "thumb": "room-k-s.jpg",
           "alt": "Кресло, зеркало и диван, кадр из карточки клиента"
         },
         {
@@ -762,8 +764,8 @@ const siteData = {
       "booking": "https://dikidi.ru/1716765",
       "maps": "https://yandex.ru/maps/org/muzhskaya_sfera/189560191080/",
       "route": "https://yandex.ru/maps/?rtext=~54.898401,38.081473&rtt=auto",
-      "interior": "s27.jpg",
-      "entrance": "s48.jpg",
+      "interior": "room-s.jpg",
+      "entrance": "entrance-s.jpg",
       "features": [
         "Парковка",
         "Wi-Fi",
@@ -957,7 +959,8 @@ const siteData = {
       ],
       "rooms": [
         {
-          "file": "s27.jpg",
+          "file": "room-s.jpg",
+          "thumb": "room-s-s.jpg",
           "alt": "Ряд кресел и зеркал"
         },
         {
