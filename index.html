@@ -26,7 +26,7 @@
       <div class="header-actions">
         <button class="button button-ghost header-call" type="button" data-choice="call">Позвонить</button>
         <button class="button button-primary header-book" type="button" data-choice="book">Записаться</button>
-        <button class="menu-trigger" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu"><span></span><span></span></button>
+        <button class="menu-trigger" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -98,14 +98,12 @@
           <p>Посмотрите, кто работает в вашем филиале, и выберите мастера при записи.</p>
         </header>
         <div class="segments" id="team-branches" aria-label="Филиал для просмотра мастеров"></div>
-        <div class="team-stage">
-          <div id="team-track" class="team-track" tabindex="0" role="region" aria-label="Карточки мастеров"></div>
+        <div class="team-stage" aria-label="Карусель мастеров">
+          <div id="team-track" class="team-track" tabindex="0" aria-label="Карточки мастеров. Для переключения используйте стрелки"></div>
+          <button class="carousel-arrow carousel-prev" type="button" id="team-prev" aria-label="Предыдущий мастер"><span aria-hidden="true">‹</span></button>
+          <button class="carousel-arrow carousel-next" type="button" id="team-next" aria-label="Следующий мастер"><span aria-hidden="true">›</span></button>
         </div>
-        <div class="team-controls" id="team-controls">
-          <button class="button button-ghost compact" type="button" id="team-prev">Назад</button>
-          <span id="team-position" class="counter" aria-live="polite"></span>
-          <button class="button button-ghost compact" type="button" id="team-next">Дальше</button>
-        </div>
+        <div class="team-selection" id="team-selection" aria-live="polite" aria-atomic="true"></div>
       </div>
     </section>
 
@@ -171,9 +169,12 @@
           <div class="socials"><a href="https://vk.ru/barber_kudreet" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/89919505151" target="_blank" rel="noopener">Telegram</a></div>
         </div>
         <div class="footer-branches" id="footer-branches"></div>
-        <div class="footer-book">
-          <img class="footer-photo" src="assets/zapis-d.jpg" alt="" loading="lazy" width="1672" height="942">
-          <img class="footer-logo" src="assets/logo.jpg" alt="Логотип «Мужская Сфера»" loading="lazy" width="784" height="924">
+        <div class="footer-book" id="zapis">
+          <picture class="footer-art">
+            <source media="(min-width: 741px) and (max-width: 1050px)" srcset="assets/booking-wall-wide.jpg">
+            <img class="footer-photo" src="assets/booking-wall.jpg" alt="Вывеска «Мужская Сфера» на стене барбершопа" loading="lazy" width="1440" height="1080">
+          </picture>
+          <p class="eyebrow footer-book-label">Онлайн-запись</p>
           <button class="button button-primary" type="button" data-choice="book">Записаться онлайн</button>
         </div>
       </div>
@@ -186,6 +187,7 @@
     <a class="drawer-blog display" href="blog/">Блог</a>
     <h3 class="drawer-title">Наши магазины</h3>
     <div class="drawer-locations" id="drawer-locations"></div>
+    <div class="drawer-social socials"><a href="https://vk.ru/barber_kudreet" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/89919505151" target="_blank" rel="noopener">Telegram</a></div>
   </dialog>
   <dialog id="chooser" class="chooser" aria-labelledby="chooser-title">
     <div class="dialog-header"><h2 id="chooser-title" class="display">Выберите филиал</h2><form method="dialog"><button class="close" aria-label="Закрыть выбор филиала">×</button></form></div>
