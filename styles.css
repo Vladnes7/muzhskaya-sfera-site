@@ -849,7 +849,7 @@ dialog[data-closing][open]::backdrop { animation: backdrop-exit .34s ease both; 
 .review-meta .review-stars { color: #f2f2f2; letter-spacing: .14em; font-size: .85rem; }
 .review-source { font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #8d8d8d; }
 .review-card blockquote { margin: 0; }
-.review-card blockquote p { font-size: .93rem; line-height: 1.55; color: #e6e6e6; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.review-card blockquote p { font-size: .93rem; line-height: 1.55; color: #e6e6e6; white-space: pre-line; overflow-wrap: anywhere; }
 .review-more { justify-self: start; font-size: .6rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #cfcfcf; }
 .review-more:hover { color: #fff; }
 .review-author { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #ffffff12; }
